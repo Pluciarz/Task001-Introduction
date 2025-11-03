@@ -7,6 +7,14 @@ public static class Task06_Collections
     /// </summary>
     public static List<int> OnlyEvens(IEnumerable<int> numbers)
     {
-        throw new NotImplementedException();
+        List<int> parzyste = new List<int>();
+        foreach (int number in numbers)
+        {
+            if (number % 2 == 0)
+            {
+                parzyste.Add(number);
+            }
+        }
+        return parzyste;
     }
 }

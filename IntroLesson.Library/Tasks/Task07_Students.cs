@@ -10,6 +10,14 @@ public static class Task07_Students
     /// </summary>
     public static List<Student> Adults(IEnumerable<Student> students)
     {
-        throw new NotImplementedException();
+        List<Student> Pelnoletni = new List<Student>();
+        foreach (Student s in students)
+        {
+            if (s.Age >= 18)
+            {
+                Pelnoletni.Add(s);
+            }
+        }
+        return Pelnoletni;
     }
 }

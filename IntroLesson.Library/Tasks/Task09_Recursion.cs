@@ -12,6 +12,7 @@ public static class Task09_Recursion
     /// </summary>
     public static int Factorial(int n)
     {
-        throw new NotImplementedException();
+       if (n == 0) return 1;
+       return n * Factorial(n - 1);
     }
 }

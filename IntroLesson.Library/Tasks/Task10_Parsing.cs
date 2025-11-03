@@ -13,6 +13,6 @@ public static class Task10_Parsing
     /// </summary>
     public static int SumStrings(string x, string y)
     {
-        throw new NotImplementedException();
+        return int.Parse(x) + int.Parse(y);
     }
 }

@@ -8,6 +8,6 @@ public static class Task02_Temperature
     /// </summary>
     public static double CelsiusToFahrenheit(double celsius)
     {
-        throw new NotImplementedException();
+        return celsius * 9 / 5 + 32;
     }
 }

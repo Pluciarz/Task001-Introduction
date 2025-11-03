@@ -7,6 +7,6 @@ public static class Task01_Hello
     /// </summary>
     public static string Greet(string name)
     {
-        throw new NotImplementedException();
+        return $"Hello, {name}!";
     }
 }

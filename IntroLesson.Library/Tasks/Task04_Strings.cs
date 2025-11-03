@@ -7,6 +7,15 @@ public static class Task04_Strings
     /// </summary>
     public static int CountVowels(string text)
     {
-        throw new NotImplementedException();
+        int suma = 0;
+        string samogloski = "aeiouyąęó";
+        foreach(char character in text)
+        {
+            if (samogloski.Contains(char.ToLower(character)))
+            {
+                suma++;
+            }
+        }
+        return suma;
     }
 }

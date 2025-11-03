@@ -7,7 +7,12 @@ public static class Task03_SumAndAverage
     /// </summary>
     public static int Sum1ToN_For(int n)
     {
-        throw new NotImplementedException();
+        int suma = 0;
+        for (int i = 1; i <= n; i++)
+        {
+            suma += i;
+        }
+        return suma;
     }
 
     /// <summary>
@@ -16,6 +21,11 @@ public static class Task03_SumAndAverage
     /// </summary>
     public static double Average(int[] values)
     {
-        throw new NotImplementedException();
+        int suma = 0;
+        foreach(int value in values)
+        {
+            suma += value;
+        }
+        return suma / values.Length;
     }
 }

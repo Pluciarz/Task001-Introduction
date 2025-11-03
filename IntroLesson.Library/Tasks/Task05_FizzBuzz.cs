@@ -11,6 +11,21 @@ public static class Task05_FizzBuzz
     /// </summary>
     public static string FizzBuzz(int n)
     {
-        throw new NotImplementedException();
+        if (n % 3 == 0 && n % 5 == 0)
+        {
+            return "FizzBuzz";
+        }
+        else if (n % 3 == 0)
+        {
+            return "Fizz";
+        }
+        else if (n % 5 == 0)
+        {
+            return "Buzz";
+        }
+        else
+        {
+            return n.ToString();
+        }
     }
 }

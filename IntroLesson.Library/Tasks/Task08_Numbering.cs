@@ -7,6 +7,13 @@ public static class Task08_Numbering
     /// </summary>
     public static string[] Numbered(IEnumerable<string> items)
     {
-        throw new NotImplementedException();
+        int licznik = 0;
+        List<string> items1 = new List<string>();
+        foreach (string item in items)
+        {
+            licznik++;
+            items1.Add($"{licznik}) {item}");
+        }
+        return items1.ToArray();
     }
 }
