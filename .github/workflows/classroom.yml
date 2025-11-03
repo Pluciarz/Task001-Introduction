@@ -1,0 +1,140 @@
+name: Autograding Tests
+'on':
+- workflow_dispatch
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Task 01
+      id: task-01
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 01
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task01"
+        timeout: 1
+        max-score: 1
+    - name: Task 02
+      id: task-02
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 02
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task02"
+        timeout: 1
+        max-score: 1
+    - name: Task 03
+      id: task-03
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 03
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task03"
+        timeout: 1
+        max-score: 1
+    - name: Task 04
+      id: task-04
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 04
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task04"
+        timeout: 1
+        max-score: 1
+    - name: Task 05
+      id: task-05
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 05
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task05"
+        timeout: 1
+        max-score: 1
+    - name: Task 06
+      id: task-06
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 06
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task06"
+        timeout: 1
+        max-score: 1
+    - name: Task 07
+      id: task-07
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 07
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task07"
+        timeout: 1
+        max-score: 1
+    - name: Task 08
+      id: task-08
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 08
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task08"
+        timeout: 1
+        max-score: 1
+    - name: Test 09
+      id: test-09
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test 09
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task09"
+        timeout: 1
+        max-score: 1
+    - name: Task 10
+      id: task-10
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Task 10
+        setup-command: dotnet restore IntroLesson.sln && dotnet build IntroLesson.sln
+          -c Release --no-restore --nologo
+        command: dotnet test IntroLesson.sln -c Release --no-build --nologo --filter
+          "TestId=task10"
+        timeout: 1
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TASK-01_RESULTS: "${{steps.task-01.outputs.result}}"
+        TASK-02_RESULTS: "${{steps.task-02.outputs.result}}"
+        TASK-03_RESULTS: "${{steps.task-03.outputs.result}}"
+        TASK-04_RESULTS: "${{steps.task-04.outputs.result}}"
+        TASK-05_RESULTS: "${{steps.task-05.outputs.result}}"
+        TASK-06_RESULTS: "${{steps.task-06.outputs.result}}"
+        TASK-07_RESULTS: "${{steps.task-07.outputs.result}}"
+        TASK-08_RESULTS: "${{steps.task-08.outputs.result}}"
+        TEST-09_RESULTS: "${{steps.test-09.outputs.result}}"
+        TASK-10_RESULTS: "${{steps.task-10.outputs.result}}"
+      with:
+        runners: task-01,task-02,task-03,task-04,task-05,task-06,task-07,task-08,test-09,task-10
